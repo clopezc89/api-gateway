@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/users/**,/auth/**
+#        - id: consumer-service
+#          uri: lb://consumer-service
+#          predicates:
+#            - Path=/consumers/**
+      # opcional si quieres ver lo que está pasando con routing
+      # httpclient:
+      #   wiretap: true
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
